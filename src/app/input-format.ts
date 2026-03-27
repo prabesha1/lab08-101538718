@@ -1,0 +1,14 @@
+import { Directive, HostListener, ElementRef } from '@angular/core';
+
+@Directive({
+  selector: '[appInputFormat]',
+  standalone: true
+})
+export class InputFormat {
+  constructor(private el: ElementRef) {}
+
+  @HostListener('blur') onBlur() {
+    let value: string = this.el.nativeElement.value;
+    this.el.nativeElement.value = value.toUpperCase();
+  }
+}
